@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coachella 入场物品指南</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #1a0a2e 0%, #0d1b2a 40%, #1a0a2e 100%);
+      padding: 48px 40px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(255, 100, 0, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #ff6b00;
+      background: rgba(255, 107, 0, 0.12);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, #fff 0%, #ffb347 50%, #ff6b00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 1px;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 32px 60px;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: rgba(255,255,255,0.03);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .section-header.yes-header { background: rgba(52, 199, 89, 0.1); }
+    .section-header.no-header  { background: rgba(255, 59, 48, 0.1); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 8px;
+    }
+
+    .badge-yes {
+      background: rgba(52, 199, 89, 0.2);
+      color: #34c759;
+      border: 1px solid rgba(52, 199, 89, 0.4);
+    }
+
+    .badge-no {
+      background: rgba(255, 59, 48, 0.2);
+      color: #ff3b30;
+      border: 1px solid rgba(255, 59, 48, 0.35);
+    }
+
+    .section-title {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      font-weight: 500;
+    }
+
+    /* Items grid */
+    .items-body {
+      padding: 20px 24px;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.15s;
+    }
+    .item-row:last-child { border-bottom: none; }
+
+    .item-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .icon-yes { background: rgba(52, 199, 89, 0.2); color: #34c759; }
+    .icon-no  { background: rgba(255, 59, 48, 0.2);  color: #ff3b30; }
+
+    .item-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .item-note {
+      font-size: 11px;
+      color: rgba(255,255,255,0.38);
+      display: block;
+      margin-top: 1px;
+    }
+
+    /* Footer note */
+    .footer-note {
+      margin-top: 32px;
+      background: rgba(255, 193, 7, 0.08);
+      border: 1px solid rgba(255, 193, 7, 0.25);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .footer-note .warn-icon { font-size: 20px; flex-shrink: 0; }
+
+    .footer-note p {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+
+    .footer-note strong { color: #ffc107; }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 28px; }
+      .columns { grid-template-columns: 1fr; }
+      .container { padding: 24px 16px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="hero-tag">🎪 COACHELLA VALLEY MUSIC AND ARTS FESTIVAL</div>
+    <h1>入场物品指南</h1>
+    <p class="hero-sub">What You Can &amp; Cannot Bring</p>
+  </div>
+
+  <div class="container">
+    <div class="columns">
+
+      <!-- ✅ CAN BRING -->
+      <div class="section-card">
+        <div class="section-header yes-header">
+          <span class="badge badge-yes">✓ &nbsp;可以带</span>
+          <span class="section-title">允许携带物品</span>
+        </div>
+        <div class="items-body">
+          <div class="items-grid">
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">背包 / 手提包 / 钱包
+                <span class="item-note">尺寸不超过 18" × 13" × 8.5"（约 46×33×22 cm）</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">创可贴</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">望远镜</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">毯子 / 浴巾
+                <span class="item-note">尺寸不超过 50" × 70"（约 127×178 cm）</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">吸奶器
+                <span class="item-note">手动、电池或电动款均可</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">母乳储存罐 / 储存的母乳或配方奶
+                <span class="item-note">金属或塑料均可</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">相机
+                <span class="item-note">非专业数码相机、一次性相机、拍立得、胶片相机</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">润唇膏 / 唇膏</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">舞鞋</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">耳塞</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">眼药水 / 隐形眼镜护理液</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">口罩（防护用途）
+                <span class="item-note">非服装造型类</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">脸部彩绘</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">腰包 / 臀包</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">GoPro
+                <span class="item-note">不可带自拍杆或延长杆</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">口香糖 / 薄荷糖
+                <span class="item-note">未拆封</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">免洗洗手液</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">手持风扇
+                <span class="item-note">电池款 + 折扇均可</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">帽子</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">水袋背包（吸水包）
+                <span class="item-note">须为空、纯塑料材质，容量 ≤ 2L</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">电解质补水包</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">吸入器（哮喘喷雾）</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">打火机</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">化妆品</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">手机充电宝 / 充电线</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">阳伞（遮阳伞）</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">海报筒
+                <span class="item-note">仅限纸板材质</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">处方药
+                <span class="item-note">药品上的名字须与本人证件一致</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">导盲犬 / 服务犬
+                <span class="item-note">详见 ADA 无障碍页面</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">婴儿推车
+                <span class="item-note">仅限婴幼儿使用</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">防晒霜 / 防晒乳
+                <span class="item-note">非喷雾型</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">太阳镜</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">水瓶
+                <span class="item-note">须为空、塑料材质，容量 ≤ 64oz（约 1.9L），不可金属/玻璃/铝/钢</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-yes">✓</div>
+              <div class="item-text">小型喷雾瓶（清凉喷雾）
+                <span class="item-note">须为空、塑料材质、个人尺寸</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ❌ CANNOT BRING -->
+      <div class="section-card">
+        <div class="section-header no-header">
+          <span class="badge badge-no">✕ &nbsp;不能带</span>
+          <span class="section-title">禁止携带物品</span>
+        </div>
+        <div class="items-body">
+          <div class="items-grid">
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">高级急救包
+                <span class="item-note">含止血纱布、止血带、加压绷带、减压针、胸封等</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">喷雾类产品
+                <span class="item-note">包括喷雾防晒霜</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">气喇叭（Air Horn）</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">宠物
+                <span class="item-note">仅限服务犬，详见无障碍页面</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">录音设备</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">气球 / 球类 / 充气玩具 / 飞盘</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">自行车 / 轮滑 / 滑板车 / 滑板</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">护甲 / 防弹衣</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">链条 / 链条钱包</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">折叠椅</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">冷藏箱 / 保温箱</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">无人机 / 遥控飞机、车辆或玩具</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">易燃易爆物
+                <span class="item-note">烟花、爆炸物、孔明灯、信号弹等</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">旗帜 / 图腾 / 风筝</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">手电筒</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">传单 / 样品 / 赠品 / 推广宣传物</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">玻璃或金属瓶/容器</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">荧光棒 / 激光笔 / LED 手套</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">吊床 / 树挂吊床</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">高可见度荧光背心</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">呼啦圈 / 流艺玩具</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">违禁药品及吸毒器具</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">乐器</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">静脉注射袋 / 输液器具</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">记号笔 / 喷漆 / 颜料笔</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">按摩器</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">非防护性质的服装道具（如服装造型口罩等）</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">外带食物或饮料</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">电脑 / 笔记本 / 平板 / IT 设备</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">个人交通工具
+                <span class="item-note">自行车、滑板车、电动滑板、平衡车、赛格威、高尔夫球车等（残障用户专属无障碍设备除外）</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">专业摄影机 / 摄像机</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">自拍杆 / 三脚架</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">嗅盐</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">毛绒玩具 / 玩偶</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">停车场聚会（Tailgating）</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">帐篷 / 防水布 / 睡袋</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">玩具枪 / 水枪 / 弹弓</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">普通雨伞
+                <span class="item-note">阳伞（遮阳伞）可带，普通雨伞不行</span>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">推车 / 带轮手推车</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">对讲机</div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-icon icon-no">✕</div>
+              <div class="item-text">武器
+                <span class="item-note">枪支、刀具、弹药、防身喷雾、辣椒水等，包括执法人员随身武器</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end .columns -->
+
+    <!-- Warning note -->
+    <div class="footer-note">
+      <span class="warn-icon">⚠️</span>
+      <p>
+        <strong>重要提示：</strong>除以上清单外，凡被工作人员认定为不适当的物品，均不允许带入场地。
+        被拒绝入场的物品须<strong>带回车辆</strong>或就地<strong>丢弃处置</strong>。
+        请提前做好准备，避免耽误入场。
+      </p>
+    </div>
+
+  </div><!-- end .container -->
+
+</body>
+</html>
